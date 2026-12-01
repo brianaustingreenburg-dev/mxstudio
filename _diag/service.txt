@@ -1,0 +1,33 @@
+checked: 2026-12-01T15:39:01Z
+--- netlify api
+Not Found - Request ID: 01M8S44RQ670KXMSM8DGS0HRZH
+
+Build and deploy your own site for free: https://netlify.new/?utm_campaign=loops&utm_content=site-not-found-text&utm_medium=owned&utm_source=default-page
+
+HTTP 404
+--- netlify home
+HTTP 404
+--- vercel
+home HTTP 200
+The page could not be found
+
+NOT_FOUND
+
+iad1::nvxks-1796139541443-08516d204bd2
+
+api HTTP 404
+--- live app version (before this publish)
+server: GitHub.com
+last-modified: Tue, 01 Dec 2026 15:37:07 GMT
+age: 0
+date: Tue, 01 Dec 2026 15:39:01 GMT
+x-served-by: cache-iad-khef600046-IAD
+x-cache: MISS
+1792799482
+brianaustingreenburg-dev.github.io.
+185.199.111.153
+185.199.109.153
+185.199.110.153
+185.199.108.153
+--- secrets present
+NETLIFY_AUTH_TOKEN=true VERCEL_TOKEN=false
