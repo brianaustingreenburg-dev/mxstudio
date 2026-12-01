@@ -53,9 +53,10 @@ body.m5 .page{width:5in;height:7in}body.m5 .side{left:-.125in;top:-.125in}body.m
 .b .ft{margin-top:8pt;font-weight:700;font-size:7pt;letter-spacing:.5pt;opacity:.85;text-align:center}
 /* sticker */
 .stk{position:absolute;width:9cm;height:9cm;border-radius:.25in;background:#fff;border:2.5pt solid var(--c);overflow:hidden;text-align:center}
-.stk .tp{background:var(--c);color:#fff;padding:.12in .1in .1in}.stk .tp b{display:block;font-weight:800;font-size:15pt;line-height:1.05}.stk .tp small{font-weight:700;font-size:7.5pt;letter-spacing:.5pt;opacity:.9}
-.stk .q{width:2.05in;height:2.05in;margin:.12in auto 0}.stk .q svg{width:100%;height:100%;display:block}
-.stk .by{position:absolute;left:0;right:0;bottom:.09in;font-weight:800;font-size:6.5pt;letter-spacing:.6pt;color:#9a8c84}.stk .sc{font-weight:800;font-size:10pt;color:var(--c);margin-top:.05in}.stk .sc i{display:block;font-style:normal;font-weight:500;font-size:7pt;color:#7a6d66}
+.stk .ph{width:100%;height:1.6cm;background:#333 center/cover;position:relative}.stk .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.18) 0%,rgba(0,0,0,.55) 100%)}
+.stk .tp{background:var(--c);color:#fff;padding:.08in .1in .07in}.stk .tp b{display:block;font-weight:800;font-size:15pt;line-height:1.02}.stk .tp small{font-weight:700;font-size:7.5pt;letter-spacing:.5pt;opacity:.9}
+.stk .q{width:1.9in;height:1.9in;margin:.09in auto 0}.stk .q svg{width:100%;height:100%;display:block}
+.stk .by{position:absolute;left:0;right:0;bottom:.07in;font-weight:800;font-size:6.5pt;letter-spacing:.6pt;color:#9a8c84}.stk .sc{font-weight:800;font-size:10pt;color:var(--c);margin-top:.04in}.stk .sc i{display:block;font-style:normal;font-weight:500;font-size:7pt;color:#7a6d66}
 .fmt{display:flex;gap:6px;padding:8px 14px 0}.fmt button{all:unset;cursor:pointer;font-weight:800;font-size:13px;padding:9px 12px;border-radius:999px;background:#3a302b;color:#f6ece0}.fmt button.on{background:#d9a35f;color:#1a0f0a}
 .err{color:#fff;padding:30px;text-align:center}
 @media print{.bar,.help{display:none}.pages{padding:0;gap:0;display:block}.page{transform:none!important;margin:0!important;page-break-after:always;break-after:page}html,body{background:#fff}}
@@ -94,7 +95,7 @@ async function go(){
  if(F==="rv"){let pid="";try{const t=await (await fetch("../c/"+slug+"/")).text();pid=(t.match(/query_place_id=([A-Za-z0-9_-]+)/)||[])[1]||""}catch(_){}
   if(!pid){$("pages").innerHTML='<p class="err">Este lugar no tiene ficha de Google · No Google listing</p>';return}
   const ru="https://search.google.com/local/writereview?placeid="+pid,pos=[[.46,1.71],[4.5,1.71],[.46,5.75],[4.5,5.75]];
-  $("pages").innerHTML=`<div class="page">${pos.map(p=>`<div class="stk" style="left:${p[0]}in;top:${p[1]}in"><div class="tp"><small>⭐⭐⭐⭐⭐ ¿TE GUSTÓ? · ENJOYED IT?</small><b style="font-size:${d.name.length>26?10:d.name.length>18?12.5:15}pt">${esc(d.name)}</b></div><div class="q">${qrSvg(ru)}</div><div class="sc">Déjanos tu reseña<i>Leave us a Google review</i></div><div class="by">by MX STUDIO ✝</div></div>`).join("")}<div style="position:absolute;left:0;right:0;bottom:.5in;text-align:center;font:700 7pt M,sans-serif;color:#9a8c84">Vinil blanco mate laminado · 9×9 cm · corte a contorno · White matte laminated vinyl · 9×9 cm · contour cut · MX STUDIO ✝</div></div>`;
+  $("pages").innerHTML=`<div class="page">${pos.map(p=>`<div class="stk" style="left:${p[0]}in;top:${p[1]}in"><div class="ph" style="background-image:url('${cover}')"></div><div class="tp"><small>⭐⭐⭐⭐⭐ ¿TE GUSTÓ? · ENJOYED IT?</small><b style="font-size:${d.name.length>26?10:d.name.length>18?12.5:15}pt">${esc(d.name)}</b></div><div class="q">${qrSvg(ru)}</div><div class="sc">Déjanos tu reseña<i>Leave us a Google review</i></div><div class="by">by MX STUDIO ✝</div></div>`).join("")}<div style="position:absolute;left:0;right:0;bottom:.5in;text-align:center;font:700 7pt M,sans-serif;color:#9a8c84">Vinil blanco mate laminado · 9×9 cm · corte a contorno · White matte laminated vinyl · 9×9 cm · contour cut · MX STUDIO ✝</div></div>`;
   $("tt").textContent="Reseñas · "+d.name;fit();return}
  if(F==="st"){const lines=[["MENÚ · MENU","Escanea · Scan","Menú, WiFi y más · Menu, WiFi & more"],["VE EL MENÚ","SEE THE MENU","Antes de entrar · Before you come in"],["MENÚ · MENU","Escanea · Scan","Para llevar · Carry-out"],["MENÚ · MENU","Escanea · Scan","Español · English"]];
   const pos=[[.46,1.71],[4.5,1.71],[.46,5.75],[4.5,5.75]];
